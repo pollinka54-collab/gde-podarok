@@ -1,0 +1,277 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Где подарок? · Домашний квест</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4db;background:#06232e;font:17px/1.45 system-ui,sans-serif;--gold:#ffda90}body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 40%,#17536288,transparent 70%),radial-gradient(#ffe5a675 1px,transparent 1.6px) 0 0/103px 127px,radial-gradient(#fff5 1px,transparent 1.6px) 0 0/181px 89px}
+aside{position:fixed;inset:0 49% 0 0;background:url(cover.jpg) center 38%/cover;mask-image:linear-gradient(90deg,black 82%,transparent);overflow:hidden}
+i{position:absolute;color:white;animation:fall linear infinite;opacity:.76;font-style:normal}@keyframes fall{from{top:-10%;transform:translateX(-20px)}to{top:105%;transform:translateX(20px)}}
+main{position:relative;margin-left:49%;min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:35px 5vw}
+section{width:min(100%,510px);margin:auto;animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(9px)}}
+h1,h2,.paper{font-family:Georgia,serif;font-weight:normal;text-wrap:balance}h1{font-size:clamp(64px,6.8vw,114px);line-height:.98;margin:28px 0;letter-spacing:-.045em}h2{font-size:clamp(34px,3vw,52px);line-height:1.08;margin:18px 0}p{margin:12px auto 23px;text-wrap:pretty;color:#dfede9;max-width:395px}.label,small{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--gold)}.label:before,.label:after{content:'✦';padding:0 11px}button,input{font:inherit;border-radius:16px;padding:14px;color:inherit;background:#ffffff0b;border:1px solid #ffffff42;cursor:pointer;min-height:48px}button{transition:.18s}button:active{transform:scale(.97)}button:disabled{opacity:.42;cursor:default}input{width:100%;margin:12px 0;cursor:text}input::placeholder{color:#bfd2d4}.cta{width:100%;font-size:18px;font-weight:700;background:linear-gradient(#dd4935,#b12920);border:1px solid #ff9878;box-shadow:0 4px #781f1c,0 9px 25px #0003;padding:17px 9px;margin:12px 0}.cta:after{content:'  →';white-space:pre}.plain{background:none;border:none;color:#dae9e6;font-size:15px;padding:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.grid button{font-size:15px;padding:10px 4px;border-radius:12px}.on{background:#ffdf9e;color:#173b40;font-weight:650}.note{font-size:14px;color:#cadcda;margin:15px auto 0}.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-size:26px;margin:18px 0}.orn:before,.orn:after{content:'';height:1px;width:25%;background:linear-gradient(90deg,transparent,#efc57b)}.orn:after{transform:rotate(180deg)}
+.paper{background:radial-gradient(ellipse at center,#fffbee,#ffecc6);color:#133944;outline:1px solid #dcb671;outline-offset:-8px;padding:24px 25px;border-radius:19px;box-shadow:0 12px 30px #00161f77;font-size:clamp(23px,2vw,32px);line-height:1.28;margin:17px 0 6px}.paper small{display:block;color:#a52e20;font:700 12px system-ui;letter-spacing:1.6px;margin-bottom:15px}.paper p{font:16px/1.4 system-ui;color:#295961;margin:16px auto 2px;padding-top:14px;border-top:1px solid #dcb671}.stars{color:#557680;letter-spacing:5px;font-size:23px;margin-top:8px}.stars b{color:var(--gold)}.stars span{color:white}.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.row button{flex:1;padding:10px 5px}strong{color:var(--gold)}.home .cta{max-width:368px}.home p{font-size:19px}.home h1{color:#fff1d2}
+@media(max-width:850px){aside{position:relative;height:clamp(160px,35svh,380px);background-position:50% 33%;mask-image:linear-gradient(black 74%,transparent)}main{min-height:0;margin:-12px auto 0;padding:0 19px 24px}.home h1{font-size:clamp(56px,11vw,78px);margin:18px 0}.home p{font-size:17px;margin-bottom:12px}.home .orn{margin:10px 0}body:has(.setup) aside{height:115px;background-position:50% 23%}body:has(.play) aside{height:clamp(120px,23svh,230px);background-position:50% 21%}.paper{margin-top:12px}.label{font-size:11px}h2{margin:14px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}i{display:none}}
+
+.guide{text-align:left;font-size:16px}.guide summary{cursor:pointer;padding:14px 6px;font-weight:600;color:var(--gold)}.guide details{border-bottom:1px solid #ffffff36}.guide details p{margin:0 6px 12px;max-width:none}.guide details p:first-of-type{font:21px/1.3 Georgia,serif;color:#fff4db}.guide .paper{font:16px/1.45 system-ui;text-wrap:pretty;padding:21px}.guide .paper small{margin-bottom:7px}.guide .paper summary{color:#8e291c;padding:9px 0 0;font-size:15px}.guide .paper details{border:none}.guide .paper details p{color:#133944;font:15px/1.45 system-ui;margin:8px 0 0}.guide h3{margin:18px 0 4px;font:26px Georgia,serif}.guide .note{margin:0 0 6px}.guide .plain{padding:5px 0;text-decoration:underline}
+body:has(.journey) aside,body:has(.screen) aside{display:none}
+body:has(.journey) main,body:has(.screen) main{margin:0;padding:0;display:block}
+.journey{height:310svh;width:100%;max-width:none;animation:none}
+.forest{position:sticky;top:0;height:100dvh;width:min(100%,56.25dvh);margin:auto;overflow:hidden;background:#082938}
+.forest video{width:100%;height:100%;object-fit:cover}
+.forest:after{content:'';position:absolute;inset:0;background:linear-gradient(#03223266,transparent 24%,transparent 53%,#031d2ef5);pointer-events:none}
+.skip,.caption,.line{position:absolute;z-index:1}
+.skip{right:12px;top:max(14px,env(safe-area-inset-top));border-radius:40px;padding:8px 16px;font-size:14px;background:#06232e9e}
+.caption{bottom:max(28px,env(safe-area-inset-bottom));left:6%;width:88%;text-shadow:0 2px 6px #001c29}
+.caption h2{margin:10px 0;font-size:clamp(28px,4.7svh,48px)}
+.caption button{margin:6px auto}
+.line{height:4px;background:#ffdd94;bottom:0;left:0;width:100%;transform-origin:left;transform:scaleX(0)}
+.screen{padding:0 16px 24px;max-width:510px;width:100%}.movie{position:relative;margin:0 -16px 17px}
+.movie video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#041922;border-radius:0 0 24px 24px}
+.movie button{position:absolute;right:10px;bottom:10px;font-size:14px;background:#032230bf;padding:6px 12px;border-radius:30px;min-height:44px}
+.screen .paper{font-size:clamp(21px,2.8svh,28px)}
+@media(min-width:650px){.screen{padding-top:24px}.movie video{border-radius:24px}}
+.control{background:#032230aa;border-radius:28px;padding:10px 20px;font-size:15px}
+.forest{width:min(100%,max(360px,56.25dvh))}
+.invite h2{font-size:clamp(38px,6svh,56px)}
+body:has(.cinema) aside{display:none}
+body:has(.cinema) main{padding:0;margin:0;display:block}
+.cinema{width:100%;max-width:none;animation:none}
+.stage{touch-action:none;width:min(100%,56.25dvh);height:100dvh}
+.stage .caption{font:22px/1.2 Georgia,serif;bottom:max(15px,env(safe-area-inset-bottom))}
+.stage .control{font:15px system-ui}
+.stage .sub{padding:12px 0}
+.stage:after{background:linear-gradient(transparent 55%,#031d2ef5)}
+.locked{cursor:pointer;user-select:none;-webkit-user-select:none}
+.turn{font-size:19px;padding:8px 0}
+.arc{font:68px/1 system-ui;color:var(--gold);transform:rotate(var(--angle,0deg));transition:transform .08s}
+#award{display:block;width:100%;max-height:62svh;object-fit:contain;margin:14px auto;border-radius:12px}
+#edit summary{cursor:pointer;padding:12px;color:var(--gold)}
+.speak{color:var(--gold);font-weight:600}
+.stars b{display:inline-block;animation:light .7s ease-out}
+@keyframes light{from{text-shadow:0 0 15px #f4cb67;transform:scale(1.25)}}
+</style>
+<aside aria-hidden="true"></aside><main></main>
+<script>
+const places=[
+['Ёлка','Зимой я прихожу из леса в гости. На моих лапах вместо варежек висят шары.','Ищи зелёные иголки и огоньки.','Найди глазами самую блестящую игрушку.'],
+['Диван','Я шире кресла и мягче скамейки. Перед мультиком собираю всю семью.','На мне можно сидеть и лежать в гостиной.','Присядь и представь, что едешь на санях. Покажи, как держишь вожжи!'],
+['Холодильник','В этом доме круглый год зима. А на двери вместо номера живут магнитики.','На кухне я храню молоко в холоде.','Покажи, как дрожит от холода маленький зайчонок.'],
+['Зеркало','Улыбнись мне — улыбнусь в ответ. Подмигни — и я подмигну. Кто я?','В моём стекле видно твоё лицо.','Покажи своему отражению самую смешную рожицу.'],
+['Кровать','По вечерам я превращаюсь в корабль. Под одеялом ты плывёшь на мне в страну снов.','Там, где ты спишь ночью.','Закрой глаза и три раза тихонько посопи, как спящий медвежонок.'],
+['Обеденный стол','На четырёх ногах стою, на спине тарелки держу. За мной собираются к ужину.','На меня ставят чашки и кладут ложки.','Придумай, чем ты угостишь меня с дороги.'],
+['Стул','У меня есть спинка, но нет живота. Подвинь меня к столу и садись!','У каждого за обедом своё сиденье.','Присядь и тихо постучи ладошками по коленям, будто олень цокает копытами.'],
+['Книжная полка','Здесь в один ряд стоят сотни историй. Видны только их разноцветные корешки.','Ищи место, где живут книжки.','Вспомни любимую сказку. Кто в ней мог бы мне помочь?'],
+['Ящик игрушек','Вечером сюда возвращаются и куклы, и машинки, и кубики. У каждого здесь свой уголок.','Куда убирают игрушки после игры?','Выбери игрушку и шепни ей новогоднее пожелание.'],
+['Шкаф','В моём животе на плечиках висят рубашки. А за дверцами прячутся стопки одежды.','Ищи высокий дом для одежды.','Покажи, как надеваешь мою длинную шубу.'],
+['Обувная полка','После прогулки здесь парами отдыхают те, кто шагал по снегу.','Где у входа стоят ботинки?','Сосчитай, сколько пар обуви ты видишь.'],
+['Рюкзак','У меня есть карманы и две лямки. Я люблю путешествовать у тебя за спиной.','Меня носят на плечах.','Назови две вещи, которые возьмёшь в гости на Север.'],
+['Кресло','Я как маленький диван. Обнимаю с двух сторон того, кто садится один.','Ищи мягкое место с подлокотниками для одного.','Сядь поудобнее и произнеси три раза моё волшебное «Хо-хо-хо!»'],
+['Шторы','Утром нас раздвигают, чтобы впустить солнце. Вечером мы прячем комнату от луны.','Ищи ткань по бокам окна.','Не подходя к окну, покажи руками, как ветер качает ветки ели.'],
+['Ковёр','Я лежу у всех под ногами, а в сказке умею летать.','Ищи мягкий островок на полу.','Представь, что летишь над лесом. Каких зверей видно внизу?'],
+['Телевизор','Я показываю мультфильмы, а команды получаю от маленького пульта.','Ищи большой экран для всей семьи.','Изобрази любимого героя мультфильма. Пусть взрослый угадает!']
+];
+const tips=["Поставьте подарок под нижнюю ветку со стороны стены. Прикройте его пустой коробкой с бантом так, чтобы сбоку выглядывал уголок упаковки. Оставьте гирлянду свободной.","Положите подарок на сиденье в углу дивана и прикройте пледом. Оставьте снаружи кончик ленты.","Поставьте непрозрачный подарочный пакет рядом с холодильником со стороны ручки. Оставьте дверце свободный ход. Прикройте подарок в пакете мятой бумагой.","Поставьте пакет на сухое место под зеркалом, чуть сбоку. Прикройте подарок в пакете шарфом, оставив на виду бантик.","Положите подарок поверх покрывала в ногах кровати. Накройте лёгким пледом и оставьте снаружи уголок упаковки.","Поставьте пакет на сиденье стула у дальнего края стола. Подвиньте стул к столу так, чтобы виднелись только ручки пакета.","Положите подарок на сиденье стула и набросьте сверху шарф. Пусть из-под шарфа выглядывает ленточка.","На нижней полке поставьте подарок за раскрытой книжкой, как за ширмой. Оставьте видимым край упаковки.","Положите подарок поверх игрушек в открытый ящик. Посадите перед ним любимого плюшевого зверя, чтобы он «охранял» сюрприз.","Положите подарок на нижнюю полку шкафа и прикройте свитером. Заранее приоткройте дверцу, чтобы ребёнок увидел край упаковки.","Поставьте чистую коробку с подарком на край нижней полки рядом с ботинками. Украсьте крышку маленьким бантом.","Положите подарок в основное отделение рюкзака и прикройте его шапкой. Оставьте рюкзак открытым на полу, лямками к стене.","Положите подарок на сиденье у подлокотника и прикройте диванной подушкой. Оставьте на виду край банта.","Поставьте пакет на пол у внешнего края шторы со стороны комнаты, вдали от батареи и шнуров. Слегка прикройте пакет краем ткани.","Поставьте подарок у дальнего края ковра вне прохода. Прикройте его пустой коробкой и положите сверху снежинку из бумаги.","Поставьте непрозрачный пакет на пол сбоку от тумбы, перед ней и подальше от проводов. Спрячьте подарок под слоем цветной бумаги."];
+const main=document.querySelector('main'),key='gift-stars-2';
+let s={page:'home',name:'',count:5,chosen:[],route:[],pos:0,help:0};
+try{let old=JSON.parse(localStorage.getItem(key));if(old?.page)s=old}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function button(t,a,c='',d=false){return '<button class="'+c+'" onclick="'+a+'" '+(d?'disabled':'')+'>'+t+'</button>'}
+const go=p=>"show('"+p+"')",next=(t,p,d)=>button(t,go(p),'cta',d),back=p=>button('← Назад',go(p),'plain'),tag=t=>'<div class="label">'+t+'</div>',title=t=>'<h2>'+t+'</h2>',note=t=>'<div class="note">'+t+'</div>',orn='<div class="orn">❄</div>',esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function toggle(i){s.chosen=s.chosen.includes(i)?s.chosen.filter(x=>x!==i):[...s.chosen,i];show('places',true)}
+function build(i){let a=s.chosen.filter(x=>x!==i);for(let n=a.length-1;n>0;n--){let j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}s.route=[...a.slice(0,s.count-1),i];s.pos=s.help=0;show('ready')}
+function advance(n){s.pos+=n;s.help=0;show('game')}
+const finishText='Вот и тайник! Посмотрите вместе, где рядом я оставил подарок.';
+const clips=['letter.mp4','stars.mp4','forest.mp4','chest.mp4','secret.mp4'];
+function movie(id){
+return '<div class="movie"><video muted playsinline autoplay preload="auto" aria-label="Дедушка Мороз и Снегурочка" src="'+clips[id]+'"></video><button onclick="const v=this.previousElementSibling;if(v.paused){if(v.ended)v.currentTime=0;v.play()}else v.pause()" >▶ Смотреть</button></div>'
+}
+function bindMovie(){
+const v=main.querySelector('.movie video');if(!v)return;
+const b=v.nextElementSibling;
+v.onplay=()=>b.textContent='Ⅱ Пауза';
+v.onpause=()=>b.textContent='▶ Смотреть';
+v.onended=()=>b.textContent='↻ Ещё раз';
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}else{v.muted=true;v.play().catch(()=>{b.textContent="▶ Смотреть"})}
+}
+function welcome(){
+const resume=s.page!=='home'&&s.page!=='end';
+const dest=s.page==='forest'?'invite':s.page;
+main.innerHTML='<section class="home">'+tag('Тайна потерянных звёзд')+'<h1>Где<br>подарок?</h1><p>Пока ребёнок не видит, выберите места для загадок и спрячьте подарок. Мы подскажем как.</p>'+next(resume?'Продолжить': 'Настроить квест',resume?dest:'settings')+(resume?button('Начать заново',"s.name='';s.chosen=[];show('settings')",'plain'):'')+note('Видео начнётся только в детском режиме.')+'</section>';
+window.scrollTo(0,0)
+}
+
+const narration=["voice-5.mp3","voice-6.mp3","voice-7.mp3","voice-8.mp3","voice-9.mp3","voice-10.mp3","voice-11.mp3","voice-12.mp3","voice-13.mp3","voice-14.mp3","voice-15.mp3","voice-16.mp3","voice-17.mp3","voice-18.mp3","voice-19.mp3","voice-20.mp3","voice-21.mp3","voice-22.mp3","voice-23.mp3","voice-24.mp3"];
+const speech=new Audio();speech.preload='auto';
+let chestInput;
+function stopSound(){
+ chestInput?.abort();
+ speech.onended=speech.onplaying=speech.onpause=speech.onerror=null;speech.pause();
+ for(const v of main.querySelectorAll('video')){v.onended=v.onpause=v.onplay=null;v.pause()}
+}
+function tell(id,done){
+ const control=main.querySelector('.speak'),src=narration[id];
+ speech.src=src;
+ const label=t=>{if(control)control.textContent=t};
+ speech.onplaying=()=>label('Ⅱ Пауза');
+ speech.onpause=()=>label('▶ Продолжить');
+ speech.onended=()=>{label('↻ Послушать ещё раз');if(done)done()};
+ const start=()=>speech.play().catch(()=>label('▶ Послушать'));
+ if(control)control.onclick=()=>speech.paused?start():speech.pause();
+ start()
+}
+const hearButton='<button class="plain speak">▶ Послушать</button>';
+function takeStar(){
+ s.pos++;s.help=0;show(s.pos===s.count-1?'chest':'game')
+}
+function filmPage(kind){
+ const chest=kind==='chest',letter=kind==='secret';
+ return '<div class="forest stage"><video preload="auto" muted playsinline src="'+clips[chest?3:letter?4:2]+'"></video>'+
+ (chest?'':button(letter?'Повторить':'К письму',letter?go('secret'):go('intro'),'skip'))+
+ '<div class="caption">'+(chest?'<div class="waiting">'+tag('Все звёзды собраны')+'</div><div class="turn" hidden><div class="arc">↷</div>Проведи пальцем по экрану</div>':('<div class="sub"></div>'))+
+ '<button class="control">▶ Смотреть</button></div><div class="line"></div></div>'
+}
+function playFilm(kind){
+ const box=main.querySelector('.stage'),v=box.querySelector('video'),control=box.querySelector('.control');
+ const chest=kind==='chest',secret=kind==='secret',id=secret?17:16;
+ let locked=false,opened=false,ended=false,spoken=chest,touched=false;
+ const complete=()=>{if(!v.isConnected||!ended||!spoken)return;
+ if(secret){s.help=0;show('game')}else show(chest?'secret':'intro')};
+ function run(){v.play().catch(()=>control.textContent='▶ Смотреть')}
+ function pause(){v.pause();speech.pause();control.textContent='▶ Продолжить'}
+ function resume(){if(!ended)run();if(!spoken)speech.play().catch(()=>control.textContent='▶ Включить звук');control.textContent='Ⅱ Пауза'}
+ control.onclick=()=>v.paused&&speech.paused?resume():pause();
+ v.onplay=()=>control.textContent='Ⅱ Пауза';
+ v.onended=()=>{ended=true;complete()};
+ v.onerror=()=>{ended=true;if(chest)lock();else complete()};
+ function lock(){
+ if(locked||opened)return;
+ locked=true;v.pause();box.classList.add('locked');box.querySelector('.turn').hidden=false;box.querySelector('.waiting').hidden=true;
+ control.hidden=true;
+ if(matchMedia('(pointer: fine)').matches){
+   box.querySelector('.turn').lastChild.textContent='Прокрути колёсико мыши или проведи двумя пальцами по трекпаду';
+ }else tell(19);
+ chestInput=new AbortController();
+ window.addEventListener('wheel',e=>{
+   if(e.ctrlKey||e.metaKey||!e.deltaY||!box.isConnected)return;
+   e.preventDefault();
+   open();
+ },{passive:false,signal:chestInput.signal});
+ }
+ function open(){
+ if(!locked||opened)return;
+ chestInput?.abort();
+ opened=true;locked=false;speech.pause();box.classList.remove('locked');box.querySelector('.turn').hidden=true;control.hidden=false;
+ if(ended)complete();else run()
+ }
+ let point;
+ box.onpointerdown=e=>{if(locked){box.setPointerCapture(e.pointerId);point=[e.clientX,e.clientY]}};
+ box.onpointermove=e=>{if(!point||!locked)return;let dist=Math.hypot(e.clientX-point[0],e.clientY-point[1]);box.style.setProperty('--angle',Math.min(100,dist*1.6)+'deg');if(dist>55)open()};
+ box.onpointerup=box.onpointercancel=()=>{point=null;box.style.setProperty('--angle','0deg')};
+ if(chest){
+ box.addEventListener('click',e=>{if(locked&&e.pointerType==='mouse'&&e.target!==control)open()});
+ const t=box.querySelector('.turn');t.tabIndex=0;t.role='button';t.setAttribute('aria-label','Повернуть ключ');t.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()};t.onclick=open
+ }
+ function tick(){
+ if(!v.isConnected)return;
+ if(chest&&!opened&&v.currentTime>=5.74)lock();
+ box.querySelector('.line').style.transform='scaleX('+(v.currentTime/(v.duration||10))+')';
+ if(!chest){
+ const t=speech.currentTime;
+ box.querySelector('.sub').textContent=secret?(t<1.65?'Какой же ты молодец!':t<4.55?'Все звёздочки снова на своих местах.':'Теперь я могу открыть тебе мой самый главный секрет.'):(t<3.6?'Здравствуй, мой маленький друг! Это я, Дедушка Мороз.':t<6.35?'Сегодня ночью, пока ты крепко спал,':'я заглянул к тебе домой и приготовил для тебя кое-что особенное.');
+ }
+ if(!ended)requestAnimationFrame(tick)
+ }
+ if(!chest){
+ v.playbackRate=secret?1.13:.55;
+ tell(id,()=>{spoken=true;complete()});
+ speech.onerror=()=>{spoken=true;complete()};
+ if(!secret){
+ box.ontouchstart=e=>{touched=e.touches[0].clientY};
+ box.ontouchmove=e=>{if(touched===false||!Number.isFinite(speech.duration))return;let p=Math.max(0,Math.min(.995,speech.currentTime/speech.duration+(touched-e.touches[0].clientY)/innerHeight));touched=e.touches[0].clientY;speech.currentTime=p*speech.duration;v.currentTime=p*v.duration}
+ }
+ }
+ run();tick()
+}
+
+function award(){
+return tag('Подарок на память')+title('Ваш диплом')+'<img id="award" alt="Диплом хранителя новогоднего волшебства"><details id="edit" '+(s.name.trim()?'':'open')+'><summary>Имя на дипломе</summary><input maxlength="32" aria-label="Имя на дипломе" placeholder="Введите имя" value="'+esc(s.name)+'" oninput="s.name=this.value;save();drawAward()"></details><button class="cta" id="download" onclick="exportAward(false)">Сохранить диплом</button><button id="send" class="plain" onclick="exportAward(true)">Поделиться дипломом</button><div id="notice"></div>'+back('end')
+}
+const portrait=new Image();
+function drawAward(){
+ const img=document.getElementById('award');if(!img)return;
+ if(!portrait.naturalWidth){portrait.onload=drawAward;portrait.src=getComputedStyle(document.querySelector('aside')).backgroundImage.split('"')[1];return}
+ const c=document.createElement('canvas');c.width=1200;c.height=1600;
+ const g=c.getContext('2d'),red='#9c3126',ink='#153e49',gold='#bc8130';
+ g.fillStyle=ink;g.fillRect(0,0,1200,1600);
+ g.drawImage(portrait,0,-50,1200,1200);
+ const fade=g.createLinearGradient(0,280,0,590);fade.addColorStop(0,'#fff6dc00');fade.addColorStop(1,'#fff6dc');
+ g.fillStyle=fade;g.fillRect(0,280,1200,1320);
+ for(const [m,w,col] of [[24,6,'#f2c46a'],[40,2,gold],[52,2,gold]]){g.strokeStyle=col;g.lineWidth=w;g.strokeRect(m,m,1200-2*m,1600-2*m)}
+ g.textAlign='center';g.textBaseline='middle';
+ function write(t,y,size,color=ink,style='',width=990,x=600){
+ do{g.font=style+' '+size--+'px Georgia,serif'}while(g.measureText(t).width>width&&size>15);
+ g.fillStyle=color;g.fillText(t,x,y,width)
+ }
+ for(let x of [52,1148])for(let y of [52,1548])write('✦',y,62,'#f5cb70','',70,x);
+ write('Д И П Л О М',608,104,red,'bold');
+ write('Хранителя новогоднего',730,74);write('волшебства',814,74);
+ write(/ и |,/.test(s.name)?'Н А Г Р А Ж Д А Ю Т С Я':'Н А Г Р А Ж Д А Е Т С Я',927,34,gold,'bold');
+ write(s.name.trim()||'✧   ✧   ✧',1034,96,red,'italic bold');
+ write('──────   ✦   ──────',1110,39,gold);
+ write('За смекалку, смелость и помощь',1190,48);
+ write('всем звёздочкам, которые вернулись',1250,48);
+ write('на новогоднее небо!',1310,48);
+ write('Дедушка Мороз',1440,47,ink,'italic',420,296);
+ write('Снегурочка',1440,47,ink,'italic',420,904);
+ for(const [r,col] of [[83,gold],[79,red],[69,'#f4c679'],[66,red]]){g.beginPath();g.arc(600,1434,r,0,Math.PI*2);g.fillStyle=col;g.fill()}
+ write('❄',1439,95,'#ffe8a6');
+ img.src=c.toDataURL('image/png');
+ document.getElementById('send').hidden=!navigator.share||!navigator.canShare;
+}
+async function exportAward(share){
+ const img=document.getElementById('award'),msg=document.getElementById('notice');
+ if(!s.name.trim()){document.getElementById('edit').open=true;main.querySelector('input').focus();msg.textContent='Впишите имя для диплома.';return}
+ msg.textContent='';
+ if(share){try{
+ const file=new File([await (await fetch(img.src)).blob()],'Диплом.png',{type:'image/png'});
+ if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+ }catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=img.src;a.download='Диплом.png';a.click();
+ msg.textContent='На телефоне можно также удержать картинку и выбрать сохранение.';
+}
+
+function show(page,stay=false){
+stopSound();s.page=page;save();let html='',cls='setup',name=esc(s.name.trim()),last=s.pos===s.count-1,final=s.route.at(-1);
+switch(page){
+case 'home':welcome();return;
+case 'settings':html=tag('Для родителей · 1 из 3')+title('Кому пишем письмо?')+'<input maxlength="32" aria-label="Имя ребёнка" placeholder="Имя ребёнка или детей" value="'+esc(s.name)+'" oninput="s.name=this.value;save()">'+note('Можно пропустить или написать «Маша и Ваня»')+orn+'<p>Сколько загадок пройти вместе?</p><div class="row">'+[3,5,7].map(n=>button(n+' загад'+(n===3?'ки':'ок'),"s.count="+n+";show('settings',true)",s.count===n?'on':'')).join('')+'</div>'+next('Выбрать места','places')+back('home');break;
+case 'places':html=tag('Для родителей · 2 из 3')+title('Что есть дома?')+'<p>Отметьте хотя бы '+s.count+' мест, к которым ребёнок может безопасно подойти.</p><div class="grid">'+places.map(([t],i)=>button((s.chosen.includes(i)?'✓ ':'')+t,'toggle('+i+')',s.chosen.includes(i)?'on':'')).join('')+'</div>'+next('К тайнику · выбрано '+s.chosen.length,'hide',s.chosen.length<s.count)+back('settings');break;
+case 'hide':html=tag('Для родителей · 3 из 3')+title('Где будет подарок?')+'<p>Выберите последнюю остановку. На следующем экране вы увидите, как спрятать подарок, и сможете прочитать все загадки.</p><div class="grid">'+s.chosen.map(i=>button(places[i][0],'build('+i+')')).join('')+'</div>'+back('places');break;
+case 'ready':
+html=tag('Только для взрослых')+title('Как спрятать подарок')+
+'<div class="guide"><div class="paper"><small>✦ Тайник · '+places[final][0]+'</small>'+tips[final]+
+'<details><summary>А если подарок не помещается?</summary><p>Оставьте в тайнике конверт с рисунком места, где ждёт большой подарок. В финале откройте его вместе с ребёнком.</p></details></div>'+
+button('Выбрать другой тайник',go('hide'),'plain')+
+'<h3>Загадки по порядку</h3>'+note('Спрячьте только подарок. За каждую загадку, кроме последней, ребёнок получит звезду. Когда откроется сундук, Дедушка Мороз загадает последнюю загадку о тайнике.')+
+s.route.map((id,j)=>{
+const [answer,riddle,hint,task]=places[id];
+return '<details class="stop" '+(j===0?'open':'')+'><summary>'+(j+1)+'. '+answer+(id===final?' · Тайник':'')+'</summary><p>'+riddle+'</p><p><strong>Подсказка. </strong>'+hint+'</p><p><strong>'+(id===final?'Финал':'Задание')+'. </strong>'+(id===final?finishText:task)+'</p></details>'
+}).join('')+'</div>'+button('Перемешать остановки','build('+final+')','plain')+
+note('Когда подарок будет на месте, включите детский режим. Тайник и ответы исчезнут с экрана.')+next('Включить детский режим','invite');break;
+case 'invite':cls='invite';html=tag('Детский режим')+title('Позовите ребёнка')+'<p>Сказка ждёт вас. Когда будете вместе, нажмите кнопку и отправляйтесь в гости к Дедушке Морозу.</p>'+next('Начать путешествие','forest')+note('Включите звук, чтобы услышать Дедушку Мороза.');break;
+case 'forest':case 'secret':case 'chest':cls='cinema';html=filmPage(page);break;
+case 'award':cls='screen';html=award();break;
+case 'intro':cls='screen';html=movie(0)+tag('Тайна потерянных звёзд')+'<div class="paper"><small>От Дедушки Мороза</small>'+(name?'С Новым годом, '+name+'!<br><br>':'')+'Я спрятал подарок, а подсказку запер в волшебном сундуке. Но метель разбросала звёздочки по твоему дому! Разгадай мои загадки, и звёздочки вернутся на небо. А их свет превратится в золотой ключ!<p>Ищи звёзды вместе со взрослым. Ничего не открывай и никуда не забирайся.</p></div>'+hearButton+next('За первой звездой','game');break;
+case 'game':cls='play';let [answer,riddle,hint,task]=places[s.route[s.pos]];
+html=tag(last?'Секрет Дедушки Мороза':'Звезда '+(s.pos+1)+' из '+(s.count-1))+'<div class="stars"><b>'+'★'.repeat(s.pos)+'</b>'+'☆'.repeat(s.count-s.pos-1)+'</div><div class="paper"><small>✦ '+['Снежная тропа','Звон бубенцов','Ледяной узор','Полярное сияние','Следы на снегу','Зимняя сказка','Звёздный свет'][last?6:s.pos]+' ✦</small>'+riddle+(s.help?'<p>'+ (s.help===1?hint:'Ответ — '+answer.toLowerCase()+'.')+'</p>':'')+'<p>'+(last?finishText:task)+'</p></div>'+hearButton+(s.help<2?button(s.help?'Показать ответ':'✧ Подсказка',"s.help++;show('game',true)",'plain'):'')+(last?next('Подарок найден!','end'):button(s.pos===s.count-2?'Вернуть звёзды на небо':'Забрать звезду','takeStar()','cta'))+(last?button('Повторить послание',go('secret'),'plain'):s.pos?button('← Предыдущая загадка','advance(-1)','plain'):back('intro'))+button('Пауза',go('pause'),'plain');break;
+case 'pause':html=tag('Пауза')+title('Звёзды подождут')+next('Продолжить','game')+button('Вернуться к настройкам',go('settings'),'plain');break;
+case 'end':cls='screen';html=movie(1)+tag('Подарок найден')+'<div class="stars"><b>'+'★'.repeat(s.count-1)+'</b></div>'+title('Ура'+(name?', '+name:'')+'!')+'<div class="paper">Как ярко теперь сияет небо над моим теремом! Спасибо за каждую звёздочку. Пусть в новом году будет много таких же чудес!<p>Ваш Дедушка Мороз</p></div>'+next('Получить диплом','award')+button('Новый квест',"s.name='';show('settings')",'cta')+back('game');break;
+}
+main.innerHTML='<section class="'+cls+'">'+html+'</section>';if(!stay)window.scrollTo(0,0);
+if(cls==='cinema')playFilm(page);else bindMovie();
+if(page==='game'&&!stay)tell(s.route[s.pos]);
+if(page==='game'&&stay){const b=main.querySelector('.speak');b.textContent='↻ Повторить загадку';b.onclick=()=>tell(s.route[s.pos])}
+if(page==='intro')tell(18);
+if(page==='award')drawAward()
+}
+document.querySelector('aside').innerHTML=Array.from({length:34},()=>'<i style="left:'+Math.random()*96+'%;animation-duration:'+(5+Math.random()*10)+'s;animation-delay:-'+Math.random()*16+'s;font-size:'+(7+Math.random()*16)+'px">•</i>').join('');
+welcome()
+</script></html>
